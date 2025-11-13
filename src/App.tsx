@@ -1,11 +1,20 @@
-import './App.css'
+import PaintCanvas from './components/PaintCanvas'
+import ToolBar from './components/ToolBar'
+import PaintFlowProvider from './contexts/providers/PaintFlowProvider'
+import { SceneContextProvider } from './contexts/providers/SceneContextProvider'
 import Scene from './scene/Scene'
 
 function App() {
   return (
-    <div className="bg-pink-600 w-dvw h-dvh">
-      <Scene />
-    </div>
+    <PaintFlowProvider>
+      <SceneContextProvider>
+        <div className="h-dvh w-dvw bg-pink-600">
+          <Scene />
+          <PaintCanvas />
+          <ToolBar />
+        </div>
+      </SceneContextProvider>
+    </PaintFlowProvider>
   )
 }
 
